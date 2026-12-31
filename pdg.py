@@ -785,7 +785,7 @@ class PDG:
 			logextra = z_mult(mux * cpt, logcpt)
 			### Dependency Network Thing.
 			nonXorYs = [Z for Z in self.varlist if Z is not Y and Z is not X]
-			dnterm = z_mult(muxy, -np.ma.log(Pr(Y|X,*nonXorYs)))
+			dnterm = z_mult(muxy, -np.ma.log(Pr(Y, given=[X, *nonXorYs])))
 
 			weights = [beta, -beta, alpha*gamma, 0, 0]
 			terms = [logliklihood, logcond_claimed, logcond_info, logextra, dnterm]
